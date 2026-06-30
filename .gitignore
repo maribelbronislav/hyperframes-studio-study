@@ -1,0 +1,42 @@
+# Vendored upstream HyperFrames source (fetched by scripts/bootstrap.sh)
+hyperframes/
+
+# Local renders + outputs
+renders/
+out/
+*.mp4
+*.webm
+*.mov
+!sample-project/**/*.mp4
+!examples/**/*.mp4
+
+# Logs
+*.log
+scripts/studio-dev.log
+
+# Node / Bun
+node_modules/
+bun.lockb
+.yarn/
+.pnp.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Env
+.env
+.env.local
+.envrc
+
+# Build outputs (defensive — these dirs are under hyperframes/ which is ignored anyway)
+dist/
+build/
+.next/
+.cache/

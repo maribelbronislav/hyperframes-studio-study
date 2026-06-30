@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  Sub-composition target — drilled into from the parent composition's "logo-sting" host.
+  Demonstrates how the Studio breadcrumb navigates across composition files.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; color: #fff; font-family: "Inter", sans-serif; }
+      #sting-stage { position: relative; width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: center; }
+      #sting-logo { font-size: 160px; font-weight: 900; letter-spacing: -4px; color: #e94560; }
+      #sting-tag { position: absolute; bottom: 200px; font-size: 28px; color: #8b94a7; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="sting-stage"
+      data-composition-id="logo-sting"
+      data-start="0"
+      data-duration="2"
+      data-width="1920"
+      data-height="1080"
+    >
+      <h1 id="sting-logo" class="clip" data-start="0" data-duration="2" data-track-index="0">HF</h1>
+      <p id="sting-tag" class="clip" data-start="0.6" data-duration="1.4" data-track-index="1">
+        hyperframes.dev
+      </p>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.from("#sting-logo", { scale: 0.6, opacity: 0, duration: 0.5, ease: "back.out(2)" }, 0)
+        .from("#sting-tag", { opacity: 0, y: 20, duration: 0.4 }, 0.6)
+        .to("#sting-logo", { scale: 1.1, duration: 0.4, ease: "power2.in" }, 1.4)
+        .to("#sting-logo", { opacity: 0, duration: 0.2 }, 1.8);
+      window.__timelines["logo-sting"] = tl;
+    </script>
+  </body>
+</html>

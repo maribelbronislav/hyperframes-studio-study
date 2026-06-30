@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!--
+  HyperFrames Studio — sample composition
+  Demonstrates: multi-track timeline, GSAP keyframes, captions, audio, sub-composition host.
+  Open the Studio (bun run dev from packages/studio) and this project will appear in /api/projects.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0a0a0a;
+        font-family: "Inter", "Noto Sans SC", sans-serif;
+        color: #fff;
+      }
+      #stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      }
+      .clip { position: absolute; }
+      #title {
+        top: 420px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 120px;
+        font-weight: 800;
+        letter-spacing: -2px;
+        background: linear-gradient(180deg, #ffffff 0%, #b8c6db 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      #subtitle {
+        top: 580px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 36px;
+        font-weight: 400;
+        color: #8b94a7;
+      }
+      #lower-third {
+        bottom: 80px;
+        left: 80px;
+        padding: 18px 32px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        border-left: 4px solid #e94560;
+        font-size: 28px;
+        font-weight: 600;
+      }
+      #caption-track {
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px 24px;
+        background: rgba(0, 0, 0, 0.75);
+        border-radius: 8px;
+        font-size: 32px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-mnmk" id="stage" data-composition-id="main" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+      <!-- Track 0: Background plate (would normally be a <video>, kept as a div for offline demo) -->
+      <div data-hf-id="hf-inoa" id="bg" class="clip" data-start="0" data-duration="8" data-track-index="0" style="inset: 0; background: radial-gradient(circle at 30% 20%, rgba(233,69,96,0.25), transparent 60%), radial-gradient(circle at 70% 80%, rgba(15,52,96,0.6), transparent 50%);"></div>
+
+      <!-- Track 1: Title + subtitle (kinetic type) -->
+      <h1 data-hf-id="hf-cmqn" id="title" class="clip" data-start="0.5" data-duration="7" data-track-index="1">
+        HyperFrames
+      </h1>
+      <p data-hf-id="hf-t35r" id="subtitle" class="clip" data-start="1.2" data-duration="6.3" data-track-index="1">
+        Write HTML. Render video.
+      </p>
+
+      <!-- Track 2: Lower-third callout -->
+      <div data-hf-id="hf-nt8v" id="lower-third" class="clip" data-start="2.5" data-duration="4" data-track-index="2">
+        Studio · Local Dev Build
+      </div>
+
+      <!-- Track 3: Caption (caption-aware element) -->
+      <div data-hf-id="hf-s1i8" id="caption-track" class="clip" data-start="3.5" data-duration="2.5" data-track-index="3">
+        Edit videos by vibe-coding.
+      </div>
+
+      <!-- Sub-composition host: drill-down target in NLE breadcrumb -->
+      <div data-hf-id="hf-gfcb" id="logo-sting" class="clip" data-composition-id="logo-sting" data-composition-src="compositions/logo-sting.html" data-start="6" data-duration="2" data-track-index="4" style="top: 80px; right: 80px; width: 240px; height: 120px; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: #e94560;">
+        STING
+      </div>
+
+      <!-- Track 5: Audio bed (would normally point to a .wav; left muted for offline demo) -->
+      <audio data-hf-id="hf-nbcb" id="bgm" class="clip" data-start="0" data-duration="8" data-track-index="5" data-volume="0.4" data-timeline-role="music" src="audio/bgm.wav"></audio>
+    </div>
+
+    <script>
+      // Paused timeline — the runtime seeks it frame-by-frame during render.
+      // The Studio reads `window.__timelines[<composition-id>]` to populate
+      // the keyframe diamond UI and to patch tweens when you drag keyframes.
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.from("#title", { opacity: 0, y: 60, duration: 0.8, ease: "power3.out" }, 0.5)
+        .from("#subtitle", { opacity: 0, y: 20, duration: 0.6, ease: "power2.out" }, 1.2)
+        .from("#lower-third", { opacity: 0, x: -40, duration: 0.5, ease: "power2.out" }, 2.5)
+        .from("#caption-track", { opacity: 0, scale: 0.9, duration: 0.4, ease: "back.out(1.7)" }, 3.5)
+        .to("#title", { scale: 1.02, duration: 0.6, ease: "sine.inOut" }, 4.5)
+        .to("#title", { scale: 1.0, duration: 0.6, ease: "sine.inOut" }, 5.1);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
